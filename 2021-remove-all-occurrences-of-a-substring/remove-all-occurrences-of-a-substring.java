@@ -1,15 +1,18 @@
 class Solution {
     public String removeOccurrences(String s, String part) {
-        StringBuilder sb=new StringBuilder(s);
-        int i=0;
-        int j=part.length();
-        while(sb.indexOf(part)!=-1){
-            boolean is=sb.substring(i,j).contains(part);
-            if(is==true){
-                sb.delete(i,j);
-                i=0;j=part.length();
-            }else{i++;j++;}
+        StringBuilder sb=new StringBuilder();
+        int n=s.length();
+        int m=part.length();
+        for(int i=0; i<n; i++){
+            sb.append(s.charAt(i));
+            if(sb.length()>=m){
+                String sub=sb.substring(sb.length()-m);
+                if(sub.equals(part)){
+                    sb.setLength(sb.length()-m);
+                }
+            }
         }
         return sb.toString();
+        
     }
 }
